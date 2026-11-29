@@ -9,8 +9,12 @@ import org.springframework.http.HttpStatus;
 import java.time.Duration;
 import com.fasterxml.jackson.databind.JsonNode;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
 @RequestMapping("/api/location")
+@Tag(name = "Locations", description = "Look up US ZIP code locations")
 public class LocationController {
 	private final RestTemplate client;
 	private final String zipCodeUrl;
@@ -21,6 +25,7 @@ public class LocationController {
 	}
 
 	@GetMapping("/{zip}")
+	@Operation(summary = "Look up a US ZIP code", description = "Returns location details for a five-digit ZIP code.")
 	public JsonNode lookup(@PathVariable String zip) {
 
 		if (!zip.matches("[0-9]{5}"))
